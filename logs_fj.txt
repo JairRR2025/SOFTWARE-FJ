@@ -1,0 +1,74 @@
+[2026-04-28 12:28:46.585785] Error cliente: Nombre inválido
+[2026-04-28 12:28:46.586817] Reserva procesada correctamente
+[2026-04-28 12:28:46.588357] Proceso ejecutado
+[2026-04-28 12:28:46.588357] Error reserva init: Cliente no existe
+[2026-04-28 12:28:46.588357] Error reserva init: Horas inválidas
+[2026-04-28 12:28:46.589868] Reserva procesada correctamente
+[2026-04-28 12:28:46.589868] Proceso ejecutado
+[2026-04-28 12:28:46.589868] Reserva procesada correctamente
+[2026-04-28 12:28:46.591382] Proceso ejecutado
+[2026-04-28 12:28:46.591382] Error reserva init: Servicio no existe
+[2026-04-28 12:28:46.591382] Reserva procesada correctamente
+[2026-04-28 12:28:46.591382] Proceso ejecutado
+[2026-04-28 12:29:42.927532] Error cliente: Nombre inválido
+[2026-04-28 12:29:42.927532] Reserva procesada correctamente
+[2026-04-28 12:29:42.928070] Proceso ejecutado
+[2026-04-28 12:29:42.928070] Error reserva init: Cliente no existe
+[2026-04-28 12:29:42.928584] Error reserva init: Horas inválidas
+[2026-04-28 12:29:42.928584] Reserva procesada correctamente
+[2026-04-28 12:29:42.928584] Proceso ejecutado
+[2026-04-28 12:29:42.929094] Reserva procesada correctamente
+[2026-04-28 12:29:42.929094] Proceso ejecutado
+[2026-04-28 12:29:42.929094] Error reserva init: Servicio no existe
+[2026-04-28 12:29:42.929602] Reserva procesada correctamente
+[2026-04-28 12:29:42.929602] Proceso ejecutado
+[2026-04-28 12:29:50.738351] Error cliente: Nombre inválido
+[2026-04-28 12:29:50.738351] Reserva procesada correctamente
+[2026-04-28 12:29:50.738351] Proceso ejecutado
+[2026-04-28 12:29:50.738351] Error reserva init: Cliente no existe
+[2026-04-28 12:29:50.739861] Error reserva init: Horas inválidas
+[2026-04-28 12:29:50.739861] Reserva procesada correctamente
+[2026-04-28 12:29:50.741379] Proceso ejecutado
+[2026-04-28 12:29:50.741379] Reserva procesada correctamente
+[2026-04-28 12:29:50.742891] Proceso ejecutado
+[2026-04-28 12:29:50.744403] Error reserva init: Servicio no existe
+[2026-04-28 12:29:50.745883] Reserva procesada correctamente
+[2026-04-28 12:29:50.745883] Proceso ejecutado
+[2026-04-28 12:29:52.806445] Error cliente: Nombre inválido
+[2026-04-28 12:29:52.806973] Reserva procesada correctamente
+[2026-04-28 12:29:52.807481] Proceso ejecutado
+[2026-04-28 12:29:52.807481] Error reserva init: Cliente no existe
+[2026-04-28 12:29:52.808587] Error reserva init: Horas inválidas
+[2026-04-28 12:29:52.808587] Reserva procesada correctamente
+[2026-04-28 12:29:52.809130] Proceso ejecutado
+[2026-04-28 12:29:52.809674] Reserva procesada correctamente
+[2026-04-28 12:29:52.809674] Proceso ejecutado
+[2026-04-28 12:29:52.810230] Error reserva init: Servicio no existe
+[2026-04-28 12:29:52.811336] Reserva procesada correctamente
+[2026-04-28 12:29:52.811866] Proceso ejecutado
+[2026-04-28 12:29:55.512194] Error cliente: Nombre inválido
+[2026-04-28 12:29:55.512194] Reserva procesada correctamente
+[2026-04-28 12:29:55.512194] Proceso ejecutado
+[2026-04-28 12:29:55.512194] Error reserva init: Cliente no existe
+[2026-04-28 12:29:55.513736] Error reserva init: Horas inválidas
+[2026-04-28 12:29:55.513736] Reserva procesada correctamente
+[2026-04-28 12:29:55.513736] Proceso ejecutado
+[2026-04-28 12:29:55.513736] Reserva procesada correctamente
+[2026-04-28 12:29:55.515246] Proceso ejecutado
+[2026-04-28 12:29:55.516276] Error reserva init: Servicio no existe
+[2026-04-28 12:29:55.516276] Reserva procesada correctamente
+[2026-04-28 12:29:55.516276] Proceso ejecutado
+[2026-04-28 12:41:47.070592] Error cliente: Nombre inválido
+[2026-04-28 12:41:47.071104] Reserva procesada correctamente
+[2026-04-28 12:41:47.071104] Proceso ejecutado
+[2026-04-28 12:41:47.071607] Error reserva init: Cliente no existe
+[2026-04-28 12:41:47.071607] Error reserva init: Horas inválidas
+[2026-04-28 12:41:47.071607] Reserva procesada correctamente
+[2026-04-28 12:41:47.071607] Proceso ejecutado
+[2026-04-28 12:41:47.073647] Reserva procesada correctamente
+[2026-04-28 12:41:47.074169] Proceso ejecutado
+[2026-04-28 12:41:47.075698] Error reserva init: Servicio no existe
+[2026-04-28 12:41:47.076500] Reserva procesada correctamente
+[2026-04-28 12:41:47.077010] Proceso ejecutado
+[2026-04-28 12:45:25.481950] Reserva procesada correctamente
+[2026-04-28 12:45:25.482477] Proceso ejecutado

@@ -1,20 +1,13 @@
-#JAIR REGALADO
-#PROGRAMACION
-#FASE 4 COMPONENTE PRACTICO
-#2026-04-25
-#213023_53
-
-
-import abc
 from abc import ABC, abstractmethod
 import datetime
 
-# ================= LOGS =================
+# ================= CONFIG =================
 LOG_FILE = "logs_fj.txt"
 
-def log(msg):
-    with open(LOG_FILE, "a") as f:
-        f.write(f"[{datetime.datetime.now()}] {msg}\n")
+
+def log(mensaje):
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(f"[{datetime.datetime.now()}] {mensaje}\n")
 
 
 # ================= EXCEPCIONES =================
@@ -23,7 +16,7 @@ class ErrorServicio(Exception): pass
 class ErrorReserva(Exception): pass
 
 
-# ================= CLASE BASE =================
+# ================= CLASE ABSTRACTA =================
 class Entidad(ABC):
     @abstractmethod
     def descripcion(self):
@@ -32,8 +25,8 @@ class Entidad(ABC):
 
 # ================= CLIENTE =================
 class Cliente(Entidad):
-    def __init__(self, idc, nombre, correo):
 
+    def __init__(self, idc, nombre, correo):
         try:
             if not nombre or len(nombre) < 3:
                 raise ErrorCliente("Nombre inválido")
@@ -58,6 +51,7 @@ class Cliente(Entidad):
 
 # ================= SERVICIO =================
 class Servicio(Entidad, ABC):
+
     def __init__(self, nombre, costo):
         self.nombre = nombre
         self.costo = costo
@@ -105,8 +99,8 @@ class Asesoria(Servicio):
 
 # ================= RESERVA =================
 class Reserva:
-    def __init__(self, cliente, servicio, horas):
 
+    def __init__(self, cliente, servicio, horas):
         try:
             if cliente is None:
                 raise ErrorReserva("Cliente no existe")
@@ -133,28 +127,21 @@ class Reserva:
         self.estado = "Cancelada"
 
     def procesar(self, descuento=0, impuesto=0):
-
         try:
-            try:
-                costo = self.servicio.calcular(self.horas, descuento, impuesto)
-
-            except Exception as e:
-                raise ErrorReserva("Error en cálculo de reserva") from e
-
-        except ErrorReserva as e:
+            costo = self.servicio.calcular(self.horas, descuento, impuesto)
+        except Exception as e:
             log(f"Error procesar: {e}")
-            raise
-
+            raise ErrorReserva("Error en cálculo") from e
         else:
             log("Reserva procesada correctamente")
             return costo
-
         finally:
-            log("Proceso de reserva ejecutado (finally)")
+            log("Proceso ejecutado")
 
 
 # ================= SISTEMA =================
 class SistemaFJ:
+
     def __init__(self):
         self.clientes = []
         self.servicios = []
@@ -185,7 +172,6 @@ sistema.agregar_servicio(s3)
 
 clientes = []
 
-
 # ================= MENÚ =================
 while True:
 
@@ -199,22 +185,28 @@ while True:
 
     try:
 
-        # -------- CLIENTE --------
         if op == "1":
+
+            if len(clientes) >= 10:
+                print("Límite de 10 clientes alcanzado")
+                continue
+
             nombre = input("Nombre: ")
+            cedula = input("Cédula: ")
             correo = input("Correo: ")
 
-            c = Cliente(len(clientes)+1, nombre, correo)
-            clientes.append(c)
-            sistema.agregar_cliente(c)
+            try:
+                c = Cliente(cedula, nombre, correo)
+                clientes.append(c)
+                sistema.agregar_cliente(c)
+                print("Cliente creado correctamente")
+            except Exception as e:
+                print("Error:", e)
 
-            print("✔ Cliente creado")
-
-        # -------- RESERVA --------
         elif op == "2":
 
             if not clientes:
-                print("No hay clientes")
+                print("No hay clientes registrados")
                 continue
 
             print("\nClientes:")
@@ -222,22 +214,16 @@ while True:
                 print(i, c.descripcion())
 
             try:
-                idx = int(input("Cliente: "))
-
-                if idx < 0 or idx >= len(clientes):
-                    raise IndexError("Cliente no válido")
-
+                idx = int(input("Seleccione cliente: "))
                 cliente = clientes[idx]
-
-            except Exception as e:
-                log(f"Error selección cliente: {e}")
+            except:
                 print("Selección inválida")
                 continue
 
             print("\nServicios:")
-            print("1 Sala")
-            print("2 Equipo")
-            print("3 Asesoría")
+            print("1. Sala")
+            print("2. Equipo")
+            print("3. Asesoría")
 
             s = input("Servicio: ")
 
@@ -257,22 +243,30 @@ while True:
                 print("Horas inválidas")
                 continue
 
-            reserva = sistema.crear_reserva(cliente, servicio, horas)
+            try:
+                reserva = sistema.crear_reserva(cliente, servicio, horas)
+                costo = reserva.procesar(descuento=0.1, impuesto=0.19)
 
-            costo = reserva.procesar(descuento=0.1, impuesto=0.19)
-            reserva.confirmar()
+                print("Costo:", costo)
 
-            print("✔ Reserva creada")
-            print("💰 Costo:", costo)
+                confirmar = input("¿Confirmar reserva? (s/n): ")
 
-        # -------- VER RESERVAS --------
+                if confirmar.lower() == "s":
+                    reserva.confirmar()
+                    print("Reserva confirmada")
+                else:
+                    reserva.cancelar()
+                    print("Reserva cancelada")
+
+            except Exception as e:
+                print("Error en reserva:", e)
+
         elif op == "3":
             for r in sistema.reservas:
                 print(r.cliente.descripcion(), "-", r.estado)
 
-        # -------- SALIR --------
         elif op == "4":
-            print("Saliendo...")
+            print("Saliendo del sistema")
             break
 
         else:
